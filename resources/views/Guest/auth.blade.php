@@ -12,22 +12,26 @@
 
                     @include('layouts.guest.alert')
 
-                    <form action="{{ url('/auth') }}" method="POST">
+                    <form action="{{ route('login.process') }}" method="POST">
                         @csrf
                         <div class="form-group">
-                            <label for="username">Username</label>
-                            <input type="text" id="username" name="username" class="form-control"
-                                value="{{ old('username') }}" placeholder="Username" required autofocus>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" class="form-control"
+                                value="{{ old('email') }}" placeholder="Email" required autofocus>
                         </div>
                         <div class="form-group">
                             <label for="password">Password</label>
                             <input type="password" id="password" name="password" class="form-control"
                                 placeholder="Password" required>
                         </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <label class="mb-0"><input type="checkbox" name="remember" value="1"> Remember me</label>
+                            <a href="{{ route('password.request') }}">Lupa password?</a>
+                        </div>
                         <button type="submit" class="btn btn-auth">Login</button>
                     </form>
 
-                    <p class="mt-3 mb-0 text-center">Belum punya akun? <a href="{{ url('/register') }}">Register</a></p>
+                    <p class="mt-3 mb-0 text-center">Belum punya akun? <a href="{{ route('register') }}">Register</a></p>
                 </div>
             </div>
         </div>

@@ -39,13 +39,18 @@
                 <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
                     <img src="{{ asset('AdminAssets/images/logo.jpeg') }}" alt="Logo" width="20" height="20">
-                    <span class="profile-name d-none d-sm-inline">Admin Bara</span>
+                    <span class="profile-name d-none d-sm-inline">{{ Auth::user()->name }} <span class="badge bg-primary">{{ Auth::user()->role }}</span></span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="#">Profile</a></li>
-                    <li><a class="dropdown-item" href="#">Account settings</a></li>
+                    <li><span class="dropdown-item-text small text-muted">Role: {{ Auth::user()->role }}</span></li>
+                    <li><span class="dropdown-item-text small text-muted">Login terakhir: {{ session('last_login') }}</span></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="#">Sign out</a></li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="dropdown-item">Logout</button>
+                        </form>
+                    </li>
                 </ul>
             </div>
         </div>

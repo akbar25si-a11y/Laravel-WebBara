@@ -11,34 +11,63 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\KategoriLayananController;
-
 use App\Http\Controllers\AuthController;
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index']);
-
 Route::get('/matakuliah/show/{kode?}', [MatakuliahController::class, 'show']);
 
-//admin
-Route::get('/admin', [AdminController::class, 'index'])->name('dashboard');
-
-Route::resource('pelanggan', PelangganController::class);
-Route::resource('ukuran', UkuranPelangganController::class);
-Route::resource('pesanan', PesananController::class);
-Route::resource('user', UserController::class);
-Route::resource('layanan', LayananController::class);            // CRUD 1 (Eloquent)
-Route::resource('kategori', KategoriLayananController::class);  // CRUD 2 (Query Builder)
-
-//guest
-Route::get('/guest', [GuestController::class, 'index'])->name('guest.dashboard');
-
+/*
+|--------------------------------------------------------------------------
+| Halaman publik
+|--------------------------------------------------------------------------
+*/
 Route::get('/', [AuthController::class, 'home'])->name('home.guest');
-Route::get('/auth', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 
-Route::post('question/store', [QuestionController::class, 'store'])
-		->name('question.store');
-        Route::get('/home', function () {
+/*
+|--------------------------------------------------------------------------
+| Authentication (hanya untuk yang BELUM login)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/auth', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.process');
+
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'resetPassword'])->name('password.reset.process');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Harus login
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // ---- Role: Admin saja ----
+    Route::middleware('checkrole:Admin')->group(function () {
+        Route::get('/admin', [AdminController::class, 'index'])->name('dashboard');
+
+        Route::resource('pelanggan', PelangganController::class);
+        Route::resource('ukuran', UkuranPelangganController::class);
+        Route::resource('pesanan', PesananController::class);
+        Route::resource('user', UserController::class);
+        Route::resource('layanan', LayananController::class);
+        Route::resource('kategori', KategoriLayananController::class);
+    });
+
+    // ---- Role: Pelanggan (Admin juga boleh melihat) ----
+    Route::middleware('checkrole:Pelanggan,Admin')->group(function () {
+        Route::get('/guest', [GuestController::class, 'index'])->name('guest.dashboard');
+    });
+});
+
+Route::post('question/store', [QuestionController::class, 'store'])->name('question.store');
+
+Route::get('/home', function () {
     return view('home');
 });

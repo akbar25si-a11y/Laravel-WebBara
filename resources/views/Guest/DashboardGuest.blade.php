@@ -45,7 +45,7 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                <ul class="navbar-nav ml-auto">
                   <li class="nav-item active">
-                     <a class="nav-link" href="index.html">Home</a>
+                     <a class="nav-link" href="{{ url('/') }}">Home</a>
                   </li>
                   <li class="nav-item">
                      <a class="nav-link" href="about.html">About</a>
@@ -62,6 +62,17 @@
                   <li class="nav-item">
                      <a class="nav-link" href="contact.html">Contact Us</a>
                   </li>
+                  <li class="nav-item">
+                     <span class="nav-link">{{ Auth::user()->name }}
+                        <span class="badge badge-primary">{{ Auth::user()->role }}</span>
+                     </span>
+                  </li>
+                  <li class="nav-item">
+                     <form method="POST" action="{{ route('logout') }}" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-link nav-link">Logout</button>
+                     </form>
+                  </li>
                </ul>
                <form class="form-inline my-2 my-lg-0">
                   <!-- Actual search box -->
@@ -76,6 +87,7 @@
       </div>
    </div>
    <!-- header section end -->
+   <div class="container mt-3">@include('layouts.guest.alert')</div>
    <!-- banner section start -->
    <div class="banner_section layout_padding">
       <div class="container-fluid">

@@ -12,7 +12,7 @@
 
                     @include('layouts.guest.alert')
 
-                    <form action="{{ url('/register') }}" method="POST">
+                    <form action="{{ route('register.process') }}" method="POST">
                         @csrf
                         <div class="form-group">
                             <label for="name">Name</label>
@@ -27,7 +27,7 @@
                         <div class="form-group">
                             <label for="password">Password</label>
                             <input type="password" id="password" name="password" class="form-control"
-                                placeholder="Password" required>
+                                placeholder="Minimal 8 karakter" required>
                         </div>
                         <div class="form-group">
                             <label for="password_confirmation">Confirm Password</label>
@@ -37,7 +37,7 @@
                         <button type="submit" class="btn btn-auth">Register</button>
                     </form>
 
-                    <p class="mt-3 mb-0 text-center">Sudah punya akun? <a href="{{ url('/auth') }}">Login</a></p>
+                    <p class="mt-3 mb-0 text-center">Sudah punya akun? <a href="{{ route('login') }}">Login</a></p>
                 </div>
             </div>
         </div>

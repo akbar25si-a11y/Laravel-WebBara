@@ -42,8 +42,8 @@
 
     <div class="sidebar-user">
         <img src="{{ asset('AdminAssets/images/logo.jpeg') }}" alt="Logo" width="40" height="40">
-        <strong>Admin Bara</strong>
-        <small>Active Workspace</small>
+        <strong>{{ Auth::user()->name }}</strong>
+        <small>Role: {{ Auth::user()->role }}</small>
     </div>
 
     <div class="sidebar-footer">

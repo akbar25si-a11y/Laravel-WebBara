@@ -22,6 +22,15 @@
         <input type="text" id="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}">
         @error('email')<div class="text-danger small">{{ $message }}</div>@enderror
       </div>
+      <div class="mb-3">
+        <label for="role" class="form-label">Role</label>
+        <select id="role" name="role" class="form-select @error('role') is-invalid @enderror">
+          @foreach (['Admin', 'Pelanggan'] as $r)
+            <option value="{{ $r }}" {{ old('role', 'Pelanggan') === $r ? 'selected' : '' }}>{{ $r }}</option>
+          @endforeach
+        </select>
+        @error('role')<div class="text-danger small">{{ $message }}</div>@enderror
+      </div>
     </div>
     <div class="col-lg-6 col-sm-12">
       <div class="mb-3">
