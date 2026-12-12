@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pelanggan;
 use App\Models\Pesanan;
+use App\Notifications\PesananSelesai;
 use Illuminate\Http\Request;
 
 class PesananController extends Controller
@@ -22,6 +23,15 @@ class PesananController extends Controller
         ];
     }
 
+    private function kirimEmailSelesai(Pesanan $pesanan): void
+    {
+        try {
+            $pesanan->pelanggan->notify(new PesananSelesai($pesanan));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
     public function index()
     {
         $data['dataPesanan'] = Pesanan::with('pelanggan')->get();
@@ -38,7 +48,11 @@ class PesananController extends Controller
     {
         $validated = $request->validate($this->rules());
 
-        Pesanan::create($validated);
+        $pesanan = Pesanan::create($validated);
+
+        if ($pesanan->status === 'Selesai') {
+            $this->kirimEmailSelesai($pesanan);
+        }
 
         return redirect()->route('pesanan.index')->with('success', 'Penambahan Data Berhasil!');
     }
@@ -61,6 +75,11 @@ class PesananController extends Controller
         $validated = $request->validate($this->rules());
 
         $pesanan->update($validated);
+
+        // hanya saat status BERUBAH menjadi Selesai, supaya email tidak terkirim berulang
+        if ($pesanan->wasChanged('status') && $pesanan->status === 'Selesai') {
+            $this->kirimEmailSelesai($pesanan);
+        }
 
         return redirect()->route('pesanan.index')->with('success', 'Perubahan Data Berhasil!');
     }

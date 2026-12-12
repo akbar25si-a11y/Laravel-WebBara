@@ -29,6 +29,7 @@
                             <a href="{{ route('password.request') }}">Lupa password?</a>
                         </div>
                         <button type="submit" class="btn btn-auth">Login</button>
+                        <a href="{{ route('redirect.google') }}" class="btn btn-secondary w-100 mt-2">Login with Google</a>
                     </form>
 
                     <p class="mt-3 mb-0 text-center">Belum punya akun? <a href="{{ route('register') }}">Register</a></p>

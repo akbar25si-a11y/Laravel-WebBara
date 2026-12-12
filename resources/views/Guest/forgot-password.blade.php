@@ -12,24 +12,14 @@
 
                     @include('layouts.guest.alert')
 
-                    <form action="{{ route('password.reset.process') }}" method="POST">
+                    <form action="{{ route('password.email') }}" method="POST">
                         @csrf
                         <div class="form-group">
                             <label for="email">Email</label>
                             <input type="email" id="email" name="email" class="form-control"
                                 value="{{ old('email') }}" placeholder="Email akun Anda" required autofocus>
                         </div>
-                        <div class="form-group">
-                            <label for="password">Password Baru</label>
-                            <input type="password" id="password" name="password" class="form-control"
-                                placeholder="Minimal 8 karakter" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="password_confirmation">Konfirmasi Password Baru</label>
-                            <input type="password" id="password_confirmation" name="password_confirmation"
-                                class="form-control" placeholder="Ulangi password baru" required>
-                        </div>
-                        <button type="submit" class="btn btn-auth">Reset Password</button>
+                        <button type="submit" class="btn btn-auth">Kirim Link Reset</button>
                     </form>
 
                     <p class="mt-3 mb-0 text-center"><a href="{{ route('login') }}">Kembali ke Login</a></p>
